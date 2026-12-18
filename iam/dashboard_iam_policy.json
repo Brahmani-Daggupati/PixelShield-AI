@@ -1,0 +1,72 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowDashboardUploadToUploadsPrefix",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::YOUR_S3_BUCKET_NAME/uploads/*"
+    },
+    {
+      "Sid": "AllowDashboardReadImagesResultsAndAthenaOutputs",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::YOUR_S3_BUCKET_NAME/uploads/*",
+        "arn:aws:s3:::YOUR_S3_BUCKET_NAME/results/*",
+        "arn:aws:s3:::YOUR_S3_BUCKET_NAME/athena-results/*"
+      ]
+    },
+    {
+      "Sid": "AllowAthenaOutputWritesInS3",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:AbortMultipartUpload"
+      ],
+      "Resource": "arn:aws:s3:::YOUR_S3_BUCKET_NAME/athena-results/*"
+    },
+    {
+      "Sid": "AllowS3BucketLocationAndListingForAthena",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket",
+        "s3:GetBucketLocation"
+      ],
+      "Resource": "arn:aws:s3:::YOUR_S3_BUCKET_NAME"
+    },
+    {
+      "Sid": "AllowAthenaQueryExecutionOnWorkgroup",
+      "Effect": "Allow",
+      "Action": [
+        "athena:StartQueryExecution",
+        "athena:GetQueryExecution",
+        "athena:GetQueryResults",
+        "athena:StopQueryExecution",
+        "athena:GetWorkGroup"
+      ],
+      "Resource": "arn:aws:athena:us-east-1:YOUR_AWS_ACCOUNT_ID:workgroup/primary"
+    },
+    {
+      "Sid": "AllowGlueDataCatalogReadAccessForAthena",
+      "Effect": "Allow",
+      "Action": [
+        "glue:GetDatabase",
+        "glue:GetDatabases",
+        "glue:GetTable",
+        "glue:GetTables",
+        "glue:GetPartition",
+        "glue:GetPartitions"
+      ],
+      "Resource": [
+        "arn:aws:glue:us-east-1:YOUR_AWS_ACCOUNT_ID:catalog",
+        "arn:aws:glue:us-east-1:YOUR_AWS_ACCOUNT_ID:database/pixel_shield_db",
+        "arn:aws:glue:us-east-1:YOUR_AWS_ACCOUNT_ID:table/pixel_shield_db/moderation_results"
+      ]
+    }
+  ]
+}

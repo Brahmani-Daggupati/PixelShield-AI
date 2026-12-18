@@ -1,0 +1,39 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowCloudWatchLambdaLogging",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:us-east-1:YOUR_AWS_ACCOUNT_ID:log-group:/aws/lambda/pixel-shield-moderation-fn:*"
+    },
+    {
+      "Sid": "AllowReadUploadedImagesOnly",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject"
+      ],
+      "Resource": "arn:aws:s3:::YOUR_S3_BUCKET_NAME/uploads/*"
+    },
+    {
+      "Sid": "AllowWriteModerationResultsOnly",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::YOUR_S3_BUCKET_NAME/results/*"
+    },
+    {
+      "Sid": "AllowRekognitionModerationAnalysis",
+      "Effect": "Allow",
+      "Action": [
+        "rekognition:DetectModerationLabels"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
